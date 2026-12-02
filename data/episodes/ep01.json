@@ -1,0 +1,14 @@
+{
+  "number": 1,
+  "kicker": "THE SHAPE OF NOW",
+  "title": "Why Every Logo Looks the Same",
+  "hook": "Brands keep sanding themselves down. Here is where it started.",
+  "stats": [
+    { "label": "The year of the flat rebrand", "value": 2018 },
+    { "label": "Logos redrawn since", "value": 40 },
+    { "label": "Seconds to read one", "value": 3 }
+  ],
+  "palette": { "bg": "#14110F", "paper": "#EADFC8", "accent": "#E4572E", "ink": "#1B1B1B", "cool": "#2E86AB" },
+  "seconds": 8,
+  "seed": 7
+}

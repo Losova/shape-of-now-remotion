@@ -1,0 +1,14 @@
+{
+  "number": 2,
+  "kicker": "THE SHAPE OF NOW",
+  "title": "The Font That Sold a Century",
+  "hook": "One typeface, a hundred years of ads.",
+  "stats": [
+    { "label": "Year it was drawn", "value": 1957 },
+    { "label": "Weights in the family", "value": 8 },
+    { "label": "Brands we counted", "value": 12 }
+  ],
+  "palette": { "bg": "#0F1A1F", "paper": "#F2E9D8", "accent": "#F2B134", "ink": "#111111", "cool": "#7A9E7E" },
+  "seconds": 8,
+  "seed": 21
+}
