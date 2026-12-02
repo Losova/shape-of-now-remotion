@@ -4,6 +4,7 @@ import { Frame } from "../components/Frame";
 import { Paper } from "../components/Paper";
 import { WordDrop } from "../components/WordDrop";
 import { heldFrame } from "../lib/timing";
+import { MONO } from "../lib/palette";
 import type { Quote as Props } from "../lib/types";
 
 // A quote pasted onto a big paper sheet, word by word, with a slower
@@ -25,7 +26,7 @@ export const QuoteCard: React.FC<Props> = ({ quote, who, when, palette, seed }) 
       <Paper seed={`q-credit-${seed}`} x={340} y={1220} w={640} h={130} color={palette.accent} from="right" delay={creditIn} tilt={2}>
         <div style={{ padding: "22px 36px", color: palette.paper, opacity: credit }}>
           <div style={{ fontSize: 44, fontWeight: 800 }}>{who}</div>
-          <div style={{ fontSize: 28, letterSpacing: 3 }}>{when}</div>
+          <div style={{ fontSize: 26, letterSpacing: 2, fontFamily: MONO }}>{when}</div>
         </div>
       </Paper>
     </Frame>

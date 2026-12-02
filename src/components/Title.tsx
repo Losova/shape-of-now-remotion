@@ -18,13 +18,13 @@ export const Title: React.FC<{ text: string; palette: Palette; start: number }> 
     <div
       style={{
         position: "absolute",
-        top: 860,
+        top: 760,
         left: 70,
         right: 70,
         display: "flex",
         flexWrap: "wrap",
         gap: "0 28px",
-        fontSize: 112,
+        fontSize: 104,
         fontWeight: 900,
         lineHeight: 1.04,
         color: palette.paper,

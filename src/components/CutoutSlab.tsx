@@ -1,7 +1,7 @@
 import React from "react";
 import { random, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { heldFrame, drawingIndex } from "../lib/timing";
-import { tornEdge } from "../lib/paper";
+import { PaperFace, paperShadow } from "./PaperFace";
 
 type Props = { index: number; seed: number; color: string };
 
@@ -20,11 +20,11 @@ export const CutoutSlab: React.FC<Props> = ({ index, seed, color }) => {
   });
 
   const width = 520 + random(`w${key}`) * 460;
-  const height = 95 + random(`h${key}`) * 75;
+  const height = 80 + random(`h${key}`) * 60;
   const restX = 70 + random(`x${key}`) * 280;
   const fromX = index % 2 === 0 ? -1300 : 1300;
   const x = fromX + (restX - fromX) * enter;
-  const y = 220 + index * 150;
+  const y = 180 + index * 130;
 
   // Tilt is set per strip, plus a tiny drift so it never sits perfectly still.
   const tilt = (random(`r${key}`) - 0.5) * 7 + Math.sin(frame / 50 + index) * 0.5;
@@ -38,17 +38,10 @@ export const CutoutSlab: React.FC<Props> = ({ index, seed, color }) => {
         width,
         height,
         transform: `rotate(${tilt}deg)`,
-        filter: "drop-shadow(9px 12px 0 rgba(0,0,0,0.35))",
+        filter: paperShadow(key),
       }}
     >
-      <div
-        style={{
-          width: "100%",
-          height: "100%",
-          background: color,
-          clipPath: tornEdge(key, drawing),
-        }}
-      />
+      <PaperFace seed={key} drawing={drawing} color={color} />
     </div>
   );
 };

@@ -1,5 +1,6 @@
 import React from "react";
 import { Composition, Folder } from "remotion";
+import "./fonts";
 import { FPS } from "./lib/timing";
 import { EpisodeCard } from "./compositions/EpisodeCard";
 import { LowerThird } from "./compositions/LowerThird";

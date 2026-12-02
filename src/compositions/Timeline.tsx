@@ -3,10 +3,11 @@ import { interpolate, useCurrentFrame } from "remotion";
 import { Frame } from "../components/Frame";
 import { Paper } from "../components/Paper";
 import { heldFrame } from "../lib/timing";
+import { MONO } from "../lib/palette";
 import type { Timeline as Props } from "../lib/types";
 
 const TOP = 420;
-const BOTTOM = 1760;
+const BOTTOM = 1640;
 const PER_EVENT = 40;
 const MIN_GAP = 140; // smallest space between two tags, in px // frames between each date landing
 
@@ -47,7 +48,7 @@ export const Timeline: React.FC<Props> = ({ heading, events, palette, seed }) =>
                 from="right" delay={20 + i * PER_EVENT}>
                 <div style={{ display: "flex", alignItems: "baseline", gap: 28, padding: "24px 36px" }}>
                   <span style={{ fontSize: 58, fontWeight: 900, color: palette.ink }}>{ev.year}</span>
-                  <span style={{ fontSize: 34, color: palette.ink }}>{ev.label}</span>
+                  <span style={{ fontSize: 30, fontFamily: MONO, color: palette.ink }}>{ev.label}</span>
                 </div>
               </Paper>
             )}

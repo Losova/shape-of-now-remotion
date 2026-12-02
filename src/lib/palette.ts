@@ -9,4 +9,9 @@ export const HOUSE: Palette = {
   cool: "#2E86AB",
 };
 
-export const FONT = "Helvetica, Arial, sans-serif";
+export const FONT = "Archivo, Helvetica, Arial, sans-serif";
+export const MONO = "'IBM Plex Mono', Menlo, monospace";
+
+// Reels, TikTok and Shorts cover roughly the bottom 320px with captions and
+// buttons, so nothing important goes below this line.
+export const SAFE_BOTTOM = 1600;

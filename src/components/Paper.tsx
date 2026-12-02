@@ -1,7 +1,7 @@
 import React from "react";
 import { random, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { heldFrame, drawingIndex } from "../lib/timing";
-import { tornEdge } from "../lib/paper";
+import { PaperFace, paperShadow } from "./PaperFace";
 
 type Props = {
   seed: string;
@@ -46,10 +46,10 @@ export const Paper: React.FC<Props> = ({
         height: h,
         opacity: from === "drop" ? Math.min(1, t * 3) : 1,
         transform: `translate(${dx}px, ${dy}px) scale(${scale}) rotate(${restTilt + (1 - t) * 6}deg)`,
-        filter: shadow ? "drop-shadow(9px 12px 0 rgba(0,0,0,0.35))" : undefined,
+        filter: shadow ? paperShadow(seed) : undefined,
       }}
     >
-      <div style={{ position: "absolute", inset: 0, background: color, clipPath: tornEdge(seed, drawingIndex(live)) }} />
+      <PaperFace seed={seed} drawing={drawingIndex(live)} color={color} />
       <div style={{ position: "relative", width: "100%", height: "100%" }}>{children}</div>
     </div>
   );

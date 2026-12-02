@@ -10,7 +10,7 @@ export const Frame: React.FC<{ bg: string; children: React.ReactNode; fade?: boo
 }) => {
   const live = useCurrentFrame();
   const { durationInFrames } = useVideoConfig();
-  const kick = random(`kick-${Math.floor(live / 6)}`) > 0.94 ? (random(`kickAmt-${live}`) - 0.5) * 20 : 0;
+  const kick = random(`kick-${Math.floor(live / 6)}`) > 0.97 ? (random(`kickAmt-${live}`) - 0.5) * 14 : 0;
   const out = fade ? interpolate(live, [durationInFrames - 20, durationInFrames], [1, 0], { extrapolateLeft: "clamp" }) : 1;
 
   return (

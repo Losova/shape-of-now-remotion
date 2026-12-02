@@ -5,7 +5,7 @@ import { Paper } from "../components/Paper";
 import { heldFrame } from "../lib/timing";
 import type { Grid as Props } from "../lib/types";
 
-const X = 90, Y = 380, W = 900, H = 1100;
+const X = 90, Y = 360, W = 900, H = 1020;
 
 // For episodes about layout systems. Guide lines rule on one at a time like
 // they're being drawn with a straightedge, then chosen modules get paper
@@ -38,7 +38,7 @@ export const GridReveal: React.FC<Props> = ({ heading, columns, rows, highlight,
             color={i % 3 === 0 ? palette.accent : i % 3 === 1 ? palette.paper : palette.cool} delay={linesDone + i * 8} shadow={false} />
         );
       })}
-      <div style={{ position: "absolute", top: 1560, left: 90, right: 90, fontSize: 40, color: palette.paper, opacity: cap, transform: `translateY(${(1 - cap) * 30}px)` }}>
+      <div style={{ position: "absolute", top: 1430, left: 90, right: 90, fontSize: 40, color: palette.paper, opacity: cap, transform: `translateY(${(1 - cap) * 30}px)` }}>
         {caption}
       </div>
     </Frame>

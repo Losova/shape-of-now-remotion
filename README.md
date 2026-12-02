@@ -1,59 +1,59 @@
-# Shape of Now: motion graphics kit
+# Shape of Now motion kit
 
-The motion graphics package for my short form vertical series, The Shape of Now, about design and art history. Built in Remotion (React). Every scene is a component, every use of it is a JSON file, and everything renders to 1080 x 1920, 60fps H.264.
+This is the motion graphics kit for The Shape of Now, my short vertical series on design and art history. Every graphic in an episode (title card, name tags, timelines, comparisons, quotes, grid breakdowns, end card) comes out of this repo as a 1080x1920, 60fps MP4, built in Remotion.
+
+The look is torn construction paper on a dark table, with a little worn VHS on top. I come from animation, so I didn't want it moving like a template. Most of the code is me trying to get paper to behave like paper.
+
+## The paper stuff
+
+It renders at 60fps, but everything is held on twos: `heldFrame()` in `src/lib/timing.ts` snaps each frame to a 5 frame hold, so the pieces step 12 times a second like a stop motion or cutout shot, instead of gliding.
+
+Each piece is clipped with a torn polygon (`src/lib/paper.ts`). The jitter re-rolls a tiny bit every held drawing, so the edges boil the way a retraced line does.
+
+Colored paper is only dyed on the surface. When you tear it, the pale core shows along the edge. `PaperFace` fakes that with a slightly bigger off white layer with its own tear underneath the color, nudged per piece so the rim is thicker on one side. Shadows also vary per piece, because nothing you glue down sits perfectly flat.
+
+Titles and quotes land a word at a time with their own small tilt (`WordDrop`), like they were pasted down.
 
 ## Scenes
 
-| Scene | What it does | Data folder |
-|---|---|---|
-| `EpisodeCard` | Opening title card: paper strips, word by word title, hook, counting stats | `data/episodes` |
-| `LowerThird` | Name tag strips that slap on from the left, for whoever the episode is about | `data/lower-thirds` |
-| `Timeline` | A line draws down the frame and pins a paper tag on at each date. Spacing follows the real years | `data/timelines` |
-| `SplitCompare` | Then vs now. Two panels of cut shapes slide in from opposite sides, then a verdict lands | `data/compares` |
-| `QuoteCard` | A quote pasted down one word at a time, then the credit tag | `data/quotes` |
-| `GridReveal` | Grid guides rule on one by one, then paper blocks drop into chosen modules | `data/grids` |
-| `Outro` | A stack of strips falls in, the next episode title lands, then the call to action | `data/outros` |
+- `EpisodeCard`: opener. Paper strips, title, hook, three counting stats
+- `LowerThird`: name and role tag, slapped on from the left
+- `Timeline`: a line draws down and pins a tag at each date, spaced by the actual years
+- `SplitCompare`: then vs now, two panels of cut shapes and a one line verdict
+- `QuoteCard`: quote pasted word by word, then the credit
+- `GridReveal`: guides get ruled on, then blocks drop into the modules that matter
+- `Outro`: a stack of strips falls in with the next episode title and a follow line
 
-## Making it feel cut out, not slick
+## Making a new graphic
 
-The look comes from hand animation rules, written as code:
+You don't touch the code. Copy a JSON file in the right `data/` folder and change it: text, dates, stats, grid size and which cells fill, shapes per panel, palette, length in seconds, and a `seed`. The seed drives Remotion's `random()`, so the tilt, sizes and tears stay the same every time you re-render but change between graphics.
 
-- **On twos.** It renders at 60fps, but `heldFrame()` in `src/lib/timing.ts` holds each drawing for 5 frames, so everything steps at 12 drawings a second instead of gliding.
-- **Boiling edges.** Every piece of paper is clipped with a torn polygon (`src/lib/paper.ts`) that shifts slightly each held drawing, like a line being retraced.
-- **Pasted type.** `WordDrop` lands titles and quotes one word at a time, each with its own tilt.
-- **Worn tape.** Light scanlines and a random tracking kick sit over every scene (`Frame`).
+The dates and names in the sample files are real. The stats on the two episode cards are placeholders I used to test the layout.
 
-## What drives the output
-
-JSON only. Text, dates, stats, grid size and which modules fill, the shapes in each comparison panel, a five color palette, the length in seconds (turned into a frame count by `calculateMetadata`), and a `seed`. The seed feeds Remotion's deterministic `random()`, so tilt, strip sizes and torn edges repeat exactly on re-render but differ between uses.
-
-To make a new graphic, copy a JSON file in the right folder and edit it. No code changes.
-
-Facts in the included files are real (Bauhaus 1919, Futura 1927, Helvetica 1957, Macintosh 1984, Roboto 2014, Sullivan 1896, Müller-Brockmann 1914 to 1996). The stats on the two episode cards are placeholders for layout testing.
+All text stays above y=1600 so it isn't covered by the Reels, TikTok and Shorts interface.
 
 ## Rendering
 
-Remotion renders each frame in headless Chromium and encodes it with FFmpeg.
+Remotion draws each frame in headless Chromium and FFmpeg encodes it. Fonts (Archivo and IBM Plex Mono) are installed from npm, so renders don't depend on a network fetch.
 
 ```
 npm install
-npm run studio                  # preview every scene and scrub the timeline
-npm run render:all              # every JSON in data/ -> out/<folder>/<name>.mp4
-node scripts/render-all.mjs quotes   # just one folder
+npm run studio                       # preview and scrub
+npm run render:all                   # everything in data/ -> out/<folder>/<name>.mp4
+node scripts/render-all.mjs quotes   # one folder only
 ```
 
-## Layout
+## Where things are
 
 ```
-src/
-  Root.tsx                 registers every scene
-  compositions/            one file per scene type
-  components/              Paper, Frame, WordDrop, CutoutSlab, Title, StatCounter, Scanlines
-  lib/                     timing (on twos), paper (torn edges), palette, types
-data/<scene folder>/       one JSON per graphic
-scripts/render-all.mjs     batch render, folder maps to scene
+src/Root.tsx            registers every scene
+src/compositions/       one file per scene
+src/components/         Paper, PaperFace, Frame, WordDrop and the smaller pieces
+src/lib/                timing, torn edges, palette, types
+data/<folder>/          one JSON per graphic
+scripts/render-all.mjs  batch render
 ```
 
 ## How it was made
 
-I directed this and built it with Claude as my coding partner. I set the look, the animation rules (on twos, boiling edges, word by word drops), the scene list and the data structure, then reviewed every render frame by frame and sent back layout fixes.
+I built this with Claude as my coding partner. I set the look, the scene list, the data structure and the animation rules (on twos, boiling edges, torn rims, word by word type), then reviewed every render frame by frame and sent fixes back until it looked right.
