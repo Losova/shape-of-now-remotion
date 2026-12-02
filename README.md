@@ -1,55 +1,59 @@
-# Shape of Now: episode cards in Remotion
+# Shape of Now: motion graphics kit
 
-Title cards for my short form vertical series, The Shape of Now. Each episode is a JSON file, and one React composition turns it into a 1080 x 1920, 60fps H.264 video.
+The motion graphics package for my short form vertical series, The Shape of Now, about design and art history. Built in Remotion (React). Every scene is a component, every use of it is a JSON file, and everything renders to 1080 x 1920, 60fps H.264.
 
-## What it renders
+## Scenes
 
-An 8 second vertical card. Torn paper strips slide in from alternating sides, then the title drops in one word at a time, followed by a hook line and three counting stats. Light VHS scanlines and an occasional tracking kick sit on top.
+| Scene | What it does | Data folder |
+|---|---|---|
+| `EpisodeCard` | Opening title card: paper strips, word by word title, hook, counting stats | `data/episodes` |
+| `LowerThird` | Name tag strips that slap on from the left, for whoever the episode is about | `data/lower-thirds` |
+| `Timeline` | A line draws down the frame and pins a paper tag on at each date. Spacing follows the real years | `data/timelines` |
+| `SplitCompare` | Then vs now. Two panels of cut shapes slide in from opposite sides, then a verdict lands | `data/compares` |
+| `QuoteCard` | A quote pasted down one word at a time, then the credit tag | `data/quotes` |
+| `GridReveal` | Grid guides rule on one by one, then paper blocks drop into chosen modules | `data/grids` |
+| `Outro` | A stack of strips falls in, the next episode title lands, then the call to action | `data/outros` |
 
-I wanted it to feel like cutout animation, not motion graphics, so a few choices come from hand animation:
+## Making it feel cut out, not slick
 
-- **Shot on twos.** It renders at 60fps, but `heldFrame()` holds each drawing for 5 frames, so everything steps at 12 drawings a second instead of gliding.
-- **Boiling edges.** The strips are clipped with a rough polygon that changes slightly each held drawing, like a line being retraced.
-- **Pasted down type.** Each title word has its own drop and tilt instead of one text box moving as a block.
+The look comes from hand animation rules, written as code:
 
-## What drives it
+- **On twos.** It renders at 60fps, but `heldFrame()` in `src/lib/timing.ts` holds each drawing for 5 frames, so everything steps at 12 drawings a second instead of gliding.
+- **Boiling edges.** Every piece of paper is clipped with a torn polygon (`src/lib/paper.ts`) that shifts slightly each held drawing, like a line being retraced.
+- **Pasted type.** `WordDrop` lands titles and quotes one word at a time, each with its own tilt.
+- **Worn tape.** Light scanlines and a random tracking kick sit over every scene (`Frame`).
 
-Everything lives in `data/episodes/*.json`:
+## What drives the output
 
-| Field | Controls |
-|---|---|
-| `title`, `hook`, `kicker`, `number` | All on screen text |
-| `stats` | Label and value pairs. Years tick in from 10 earlier instead of from zero |
-| `palette` | Background, paper, accent and cool colors |
-| `seconds` | Length. `calculateMetadata` sets the frame count from it |
-| `seed` | Feeds Remotion's deterministic `random()`, so strip sizes, tilt and edges are repeatable per episode but differ between episodes |
+JSON only. Text, dates, stats, grid size and which modules fill, the shapes in each comparison panel, a five color palette, the length in seconds (turned into a frame count by `calculateMetadata`), and a `seed`. The seed feeds Remotion's deterministic `random()`, so tilt, strip sizes and torn edges repeat exactly on re-render but differ between uses.
 
-The stats in the included episodes are sample data for testing layout, not research.
+To make a new graphic, copy a JSON file in the right folder and edit it. No code changes.
 
-## Exporting to video
+Facts in the included files are real (Bauhaus 1919, Futura 1927, Helvetica 1957, Macintosh 1984, Roboto 2014, Sullivan 1896, Müller-Brockmann 1914 to 1996). The stats on the two episode cards are placeholders for layout testing.
+
+## Rendering
 
 Remotion renders each frame in headless Chromium and encodes it with FFmpeg.
 
 ```
 npm install
-npm run studio      # preview and scrub in the browser
-npm run render      # ep01.json -> out/ep01.mp4
-npm run render:all  # every file in data/episodes -> out/<name>.mp4
+npm run studio                  # preview every scene and scrub the timeline
+npm run render:all              # every JSON in data/ -> out/<folder>/<name>.mp4
+node scripts/render-all.mjs quotes   # just one folder
 ```
 
 ## Layout
 
 ```
 src/
-  compositions/EpisodeCard.tsx   timeline and layout
-  components/                    CutoutSlab, Title, StatCounter, Scanlines
-  lib/timing.ts                  fps, holds, on twos helpers
-  lib/paper.ts                   torn edge clip path
-  lib/types.ts                   episode data shape
-data/episodes/                   one JSON per episode
-scripts/render-all.mjs           batch render
+  Root.tsx                 registers every scene
+  compositions/            one file per scene type
+  components/              Paper, Frame, WordDrop, CutoutSlab, Title, StatCounter, Scanlines
+  lib/                     timing (on twos), paper (torn edges), palette, types
+data/<scene folder>/       one JSON per graphic
+scripts/render-all.mjs     batch render, folder maps to scene
 ```
 
 ## How it was made
 
-I directed this and built it with Claude as my coding partner. I set the look, the animation rules (on twos, boiling edges, word by word drops) and the data structure, then reviewed the renders frame by frame and revised the layout.
+I directed this and built it with Claude as my coding partner. I set the look, the animation rules (on twos, boiling edges, word by word drops), the scene list and the data structure, then reviewed every render frame by frame and sent back layout fixes.

@@ -1,0 +1,11 @@
+{
+  "heading": "A short history of the typefaces on your screen",
+  "events": [
+    { "year": 1919, "label": "Bauhaus opens" },
+    { "year": 1927, "label": "Futura released" },
+    { "year": 1957, "label": "Helvetica drawn" },
+    { "year": 1984, "label": "Macintosh ships" },
+    { "year": 2014, "label": "Google Roboto" }
+  ],
+  "palette": { "bg": "#14110F", "paper": "#EADFC8", "accent": "#E4572E", "ink": "#1B1B1B", "cool": "#2E86AB" }, "seconds": 7, "seed": 11
+}

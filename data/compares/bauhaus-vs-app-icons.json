@@ -1,0 +1,7 @@
+{
+  "heading": "THEN / NOW",
+  "left": { "era": "1923", "caption": "Bauhaus: primary shapes, primary colors", "shapes": ["triangle", "square", "circle"] },
+  "right": { "era": "Today", "caption": "App icons: the same shapes, softened", "shapes": ["rounded", "rounded", "rounded"] },
+  "verdict": "Same idea, rounder corners.",
+  "palette": { "bg": "#14110F", "paper": "#EADFC8", "accent": "#E4572E", "ink": "#1B1B1B", "cool": "#2E86AB" }, "seconds": 7, "seed": 5
+}
