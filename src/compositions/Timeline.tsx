@@ -7,7 +7,7 @@ import { MONO } from "../lib/palette";
 import type { Timeline as Props } from "../lib/types";
 
 const TOP = 420;
-const BOTTOM = 1640;
+const BOTTOM = 1600;
 const PER_EVENT = 40;
 const MIN_GAP = 140; // smallest space between two tags, in px // frames between each date landing
 
@@ -21,7 +21,7 @@ export const Timeline: React.FC<Props> = ({ heading, events, palette, seed }) =>
   const last = events[events.length - 1].year;
   const raw = events.map((e) => TOP + ((e.year - first) / Math.max(1, last - first)) * (BOTTOM - TOP - 140));
   // Keep tags from stacking on top of each other when dates are close.
-  const ys = raw.reduce<number[]>((acc, y, i) => [...acc, i === 0 ? y : Math.max(y, acc[i - 1] + MIN_GAP)], []);
+  const ys = raw.reduce<number[]>((acc, y, i) => [...acc, i === 0 ? y : Math.min(BOTTOM-140-(events.length-1-i)*MIN_GAP,Math.max(y, acc[i - 1] + MIN_GAP))], []);
   const yFor = (i: number) => ys[i];
 
   const lineEnd = interpolate(frame, [20, 20 + events.length * PER_EVENT], [TOP, BOTTOM - 100], {
@@ -38,7 +38,7 @@ export const Timeline: React.FC<Props> = ({ heading, events, palette, seed }) =>
         const y = yFor(i);
         const landed = lineEnd >= y;
         return (
-          <React.Fragment key={ev.year}>
+          <React.Fragment key={i}>
             <div style={{
               position: "absolute", left: 186, top: y + 36, width: 36, height: 36, borderRadius: 18,
               background: landed ? palette.paper : "transparent", border: `6px solid ${palette.accent}`,
@@ -48,7 +48,7 @@ export const Timeline: React.FC<Props> = ({ heading, events, palette, seed }) =>
                 from="right" delay={20 + i * PER_EVENT}>
                 <div style={{ display: "flex", alignItems: "baseline", gap: 28, padding: "24px 36px" }}>
                   <span style={{ fontSize: 58, fontWeight: 900, color: palette.ink }}>{ev.year}</span>
-                  <span style={{ fontSize: 30, fontFamily: MONO, color: palette.ink }}>{ev.label}</span>
+                  <span style={{ fontSize: Math.min(30,720/ev.label.length), fontFamily: MONO, color: palette.ink }}>{ev.label}</span>
                 </div>
               </Paper>
             )}

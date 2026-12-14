@@ -1,0 +1,85 @@
+{
+  "clips": [
+    {
+      "id": "EpisodeCard",
+      "data": {
+        "number": 1,
+        "kicker": "THE SHAPE OF NOW",
+        "title": "Making a paper title",
+        "hook": "A little drift keeps the edges alive.",
+        "stats": [
+          {
+            "label": "Paper strips",
+            "value": 4
+          },
+          {
+            "label": "Drawings per second",
+            "value": 12
+          },
+          {
+            "label": "Frames per second",
+            "value": 60
+          }
+        ],
+        "palette": {
+          "bg": "#14110F",
+          "paper": "#EADFC8",
+          "accent": "#E4572E",
+          "ink": "#1B1B1B",
+          "cool": "#2E86AB"
+        },
+        "seconds": 6,
+        "seed": 7
+      }
+    },
+    {
+      "id": "GridReveal",
+      "data": {
+        "heading": "Start with a rhythm",
+        "columns": 4,
+        "rows": 6,
+        "highlight": [
+          0,
+          1,
+          4,
+          5,
+          10,
+          11,
+          14,
+          15,
+          16,
+          21,
+          22,
+          23
+        ],
+        "caption": "Set the frame. Then break the pattern.",
+        "palette": {
+          "bg": "#14110F",
+          "paper": "#EADFC8",
+          "accent": "#E4572E",
+          "ink": "#1B1B1B",
+          "cool": "#2E86AB"
+        },
+        "seconds": 5,
+        "seed": 13
+      }
+    },
+    {
+      "id": "Outro",
+      "data": {
+        "next": "THE SHAPE OF NOW",
+        "nextTitle": "Cut, shift, repeat.",
+        "cta": "Duat Realm Studio",
+        "palette": {
+          "bg": "#14110F",
+          "paper": "#EADFC8",
+          "accent": "#E4572E",
+          "ink": "#1B1B1B",
+          "cool": "#2E86AB"
+        },
+        "seconds": 4,
+        "seed": 17
+      }
+    }
+  ]
+}

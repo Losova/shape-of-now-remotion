@@ -56,7 +56,7 @@ export const EpisodeCard: React.FC<Episode> = (ep) => {
 
         <div style={{ position: "absolute", top: 1260, left: 70 }}>
           {ep.stats.map((s, i) => (
-            <StatCounter key={s.label} stat={s} start={STATS_IN + i * STAT_GAP} palette={palette} />
+            <StatCounter key={i} stat={s} start={STATS_IN + i * STAT_GAP} palette={palette} />
           ))}
         </div>
       </AbsoluteFill>
