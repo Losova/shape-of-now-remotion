@@ -1,5 +1,7 @@
 # Shape of Now motion kit
 
+[Edit a sequence](#edit-a-sequence) · [Troubleshooting](#troubleshooting) · [Development](#development) · [Deployment](#deployment)
+
 This is the motion graphics kit for The Shape of Now, my short vertical series on design and art history. Every graphic in an episode (title card, name tags, timelines, comparisons, quotes, grid breakdowns, end card) comes out of this repo as a 1080x1920, 60fps MP4, built in Remotion.
 
 The look is torn construction paper on a dark table, with a little worn VHS on top. I come from animation, so I didn't want it moving like a template. Most of the code is me trying to get paper to behave like paper.
@@ -8,7 +10,7 @@ The look is torn construction paper on a dark table, with a little worn VHS on t
 
 ## Edit a sequence
 
-With Node 24 installed, run `npm ci` and `npm run editor`. Open `out/Shape-of-Now.html` in Chrome. The single file includes the preview player, typefaces and software notices. You can move it to another computer and edit offline.
+If you have `Shape-of-Now.html`, open it in Chrome. The file includes the preview player, typefaces and software notices. You can edit offline. To build it from source or turn a saved cut into a video, follow [Development](#development).
 
 1. Start with the 15 second sample or open [its editable cut](docs/example.json). Add up to 30 scenes. Use Earlier, Later, Duplicate and Remove to shape the sequence.
 2. Edit the copy, colors, seconds and paper seed. On a grid, click the cells in the order you want them to appear. Use Last pose to inspect the composition and Rewind to review the entrance.
@@ -20,7 +22,7 @@ The editor previews with the same Remotion components as the renderer. The porta
 
 ## The paper stuff
 
-It renders at 60fps, but everything is held on twos: `heldFrame()` in `src/lib/timing.ts` snaps each frame to a 5 frame hold, so the pieces step 12 times a second like a stop motion or cutout shot, instead of gliding.
+The output runs at 60 fps. `heldFrame()` in `src/lib/timing.ts` holds each drawing for five frames. That gives the paper 12 distinct poses per second.
 
 Each piece is clipped with a torn polygon (`src/lib/paper.ts`). The jitter re-rolls a tiny bit every held drawing, so the edges boil the way a retraced line does.
 
@@ -46,19 +48,49 @@ The dates and names in the sample files are real. The stats on the two episode c
 
 Use the guide at y=1600 to check the lower margin for vertical video.
 
+## Development
+
+Use Git, Node 24 and npm. Run these commands in a terminal.
+
+```bash
+git clone https://github.com/Losova/shape-of-now-remotion.git
+cd shape-of-now-remotion
+npm ci
+npm test
+npm run editor
+```
+
+Open `out/Shape-of-Now.html` to edit. To check the example cut and all data files without encoding video, run these commands on macOS or Linux.
+
+```bash
+CHECK_ONLY=1 npm run cut -- docs/example.json
+CHECK_ONLY=1 npm run render:all
+```
+
+In PowerShell, set `$env:CHECK_ONLY = "1"`, run the two npm commands without the prefix, then run `Remove-Item Env:CHECK_ONLY` before rendering.
+
 ## Rendering
 
 Remotion draws each frame in headless Chromium and FFmpeg encodes it. Fonts (Archivo and IBM Plex Mono) are installed from npm, so renders don't depend on a network fetch.
 
 ```
-npm ci
-npm test                             # types and project checks
-npm run editor                       # build the portable editor
 npm run cut -- docs/example.json     # render the sample sequence
 npm run studio                       # preview and scrub
 npm run render:all                   # everything in data/ -> out/<folder>/<name>.mp4
 node scripts/render-all.mjs quotes   # one folder only
 ```
+
+Stop Studio with Ctrl+C before running the next command in that terminal. The separate `npm run render` shortcut renders only `data/episodes/ep01.json` to `out/ep01.mp4` and overwrites that file. Use `npm run cut -- your-file.json` for a sequence saved in the editor.
+
+## Troubleshooting
+
+- **No MP4 after a successful check**. Clear `CHECK_ONLY` and run the cut command again. Move any prior `out/cut.mp4` somewhere safe first.
+- **Cut rejected**. Check the JSON against [the example](docs/example.json). Keep it within 250,000 bytes and 30 scenes. Check each scene's duration in the editor.
+- **Browser launch failed**. Set `CHROME_PATH` to the full executable path of a compatible local browser. Quote paths that contain spaces.
+
+## Deployment
+
+Rendering runs locally. Review the final silent H.264 MP4 at full size, including the first and last frame, before uploading it to your chosen destination. Check credits and replace placeholder statistics. Keep drafts and source JSON private. For authorized editor distribution, share the generated HTML with its embedded notices intact. Test it offline on the destination computer.
 
 ## Where things are
 
